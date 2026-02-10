@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package chat;
+
+enum MessageType {
+  TEXT = 0;
+  REVOKE = 1;
+}
+
+message ChatMessage {
+  string id = 1;
+  uint64 timestamp = 2;
+  string senderId = 3;
+  MessageType type = 4;
+  string content = 5;
+  string referenceId = 6;
+  string conversationId = 7;
+  bytes signature = 8;
+}

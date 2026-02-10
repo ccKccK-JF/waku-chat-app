@@ -1,0 +1,31 @@
+version: '3'
+services:
+  nwaku:
+    image: wakuorg/nwaku:v0.34.0
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+      - "9000:9000"
+      - "60000:60000"
+    volumes:
+      - ./waku_store:/data
+    command:
+      - --listen-address=0.0.0.0
+      - --rest=true
+      - --rest-admin=true
+      - --websocket-support=true
+      - --log-level=INFO
+      - --rest-address=0.0.0.0
+      - --rest-port=8645
+      - --websocket-port=8000
+      - --tcp-port=60000
+      - --discv5-discovery=true
+      - --discv5-udp-port=9000
+      - --discv5-enr-auto-update=True
+      - --store=true
+      - --store-message-db-url=sqlite:///data/store.sqlite3
+      - --filter=true
+      - --lightpush=true
+      - --peer-exchange=true
+      - --cluster-id=1
+      - --shard=0
